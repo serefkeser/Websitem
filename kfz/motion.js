@@ -225,7 +225,7 @@
     const img = fig && fig.querySelector("img");
     if (!img || reduce) return;
     fig.classList.add("is-race");
-    const SRC = img.getAttribute("src"), PLATE = "assets/classics-empty.jpg";
+    const SRC = img.getAttribute("src"), PLATE = "assets/classics-empty.jpg?v=1797203244";
     const POSTS = "M691,148 L731,148 L731,520 L752,562 L672,562 L689,520Z";
     const BW = [169, 358, 487, 271], BR = [617, 284, 559, 212];
     const glow = (x, y, r) => `<circle class="rc-glow" cx="${x}" cy="${y}" r="${r}" fill="url(#rc-g)"/>`;
@@ -244,10 +244,10 @@
         <clipPath id="rc-cp"><path d="${POSTS}"/></clipPath>
       </defs>
       <image href="${PLATE}" width="1344" height="756" filter="url(#rc-bg)"/>
-      <image class="rc-nored" href="assets/classics-nored.jpg" width="1344" height="756"/>
-      <g class="rc-red"><g filter="url(#rc-br)"><image href="assets/car-red.webp" x="${BR[0]}" y="${BR[1]}" width="${BR[2]}" height="${BR[3]}"/></g>${glow(988, 375, 46)}${glow(1120, 368, 40)}</g>
+      <image class="rc-nored" href="assets/classics-nored.jpg?v=1797203244" width="1344" height="756"/>
+      <g class="rc-red"><g filter="url(#rc-br)"><image href="assets/car-red.webp?v=1797203244" x="${BR[0]}" y="${BR[1]}" width="${BR[2]}" height="${BR[3]}"/></g>${glow(988, 375, 46)}${glow(1120, 368, 40)}</g>
       <image href="${SRC}" width="1344" height="756" clip-path="url(#rc-cp)"/>
-      <g class="rc-white"><g filter="url(#rc-bw)"><image href="assets/car-white.webp" x="${BW[0]}" y="${BW[1]}" width="${BW[2]}" height="${BW[3]}"/></g>${glow(398, 497, 52)}${glow(622, 482, 46)}</g>
+      <g class="rc-white"><g filter="url(#rc-bw)"><image href="assets/car-white.webp?v=1797203244" x="${BW[0]}" y="${BW[1]}" width="${BW[2]}" height="${BW[3]}"/></g>${glow(398, 497, 52)}${glow(622, 482, 46)}</g>
       <g class="rc-lines" fill="#fff">${lines}</g>
       <image class="rc-orig" href="${SRC}" width="1344" height="756"/>`;
     fig.appendChild(svg);
