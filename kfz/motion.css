@@ -116,40 +116,17 @@
   .status-pill { display: none; }
 }
 
-/* Hero: exploded view */
-.hero-media.is-exploded { clip-path: none; animation: none; background: #13161B; border-color: #2B313C; }
+/* Hero: exploded photo */
+.hero-media.is-exploded { clip-path: none; animation: none; }
 .hero-media.is-exploded::after { display: none; }
-.hero-media.is-exploded .img-wrap { position: relative; background: radial-gradient(120% 90% at 50% 55%, #1f252e 0%, #13161B 70%); }
-.hero-media.is-exploded .img-wrap img { animation: none; transform: none; opacity: .14; filter: grayscale(1) contrast(1.2); }
-.hero-media.is-exploded .hero-caption { background: #13161B; color: #B6BEC9; border-top: 1px solid #2B313C; }
+.hero-media.is-exploded .img-wrap { position: relative; background: #13161B; }
+.hero-media.is-exploded .img-wrap img { visibility: hidden; animation: none; transform: none; }
 .xv { position: absolute; inset: 0; width: 100%; height: 100%; }
-.xv-axis { stroke: #C41E22; stroke-width: 1; stroke-dasharray: 8 6 2 6; opacity: .7; }
-.xv-title { fill: #fff; font: 700 13px var(--font-display); letter-spacing: .14em; opacity: .85; }
-.xv-label line { stroke: #fff; stroke-width: .8; opacity: .7; }
-.xv-label circle { fill: #C41E22; stroke: #fff; stroke-width: 1; }
-.xv-label text { fill: #fff; font: 600 12.5px var(--font-body); paint-order: stroke; stroke: #13161B; stroke-width: 3px; }
-.xv path, .xv ellipse, .xv rect { stroke-linejoin: round; }
-.p-tire-body { fill: #1b1e23; stroke: #4a515c; stroke-width: 1; }
-.p-tire-face { fill: #262a31; stroke: #6b7380; stroke-width: 1.2; }
-.p-tread { stroke: #3c424c; stroke-width: 2; }
-.p-line-soft { fill: none; stroke: rgba(255,255,255,.22); stroke-width: .8; }
-.p-rim-body { fill: #8f969f; stroke: #e7eaee; stroke-width: .8; }
-.p-rim-lip { fill: url(#xv-steel); stroke: #fff; stroke-width: .9; }
-.p-spoke { fill: url(#xv-steel); stroke: #fff; stroke-width: .8; }
-.p-rim-center { fill: #C41E22; stroke: #fff; stroke-width: 1; }
-.p-dark { fill: #13161B; stroke: rgba(255,255,255,.4); stroke-width: .6; }
-.p-dark-soft { fill: #3d434c; }
-.p-steel-body { fill: #6c737d; stroke: #dfe3e8; stroke-width: .7; }
-.p-steel-face { fill: url(#xv-steel); stroke: #fff; stroke-width: .7; }
-.p-stud { fill: #d4d8de; stroke: #fff; stroke-width: .5; }
-.p-disc-body { fill: #5d646e; stroke: #dfe3e8; stroke-width: .7; }
-.p-disc-face { fill: url(#xv-disc); stroke: #fff; stroke-width: .9; }
-.p-disc-hat { fill: #a9afb8; stroke: #fff; stroke-width: .8; }
-.p-caliper { fill: #C41E22; stroke: #fff; stroke-width: 1.2; }
-.p-caliper-pin { fill: #fff; }
-.p-caliper-text { fill: #fff; font: 800 20px var(--font-display); }
-.p-pad { fill: #3b3f45; stroke: #c9ced5; stroke-width: .6; }
-.p-pad-plate { fill: #c9ced5; }
-.p-knuckle { fill: #4c535d; stroke: #dfe3e8; stroke-width: .9; }
-.p-spring { fill: none; stroke: #C41E22; stroke-width: 4; stroke-linecap: round; }
-.p-boot { fill: #22262c; stroke: #6b7380; stroke-width: .8; }
+.xv-shade { fill: #13161B; opacity: 0; }
+.xv-edge { fill: none; stroke: #fff; stroke-width: 2; opacity: 0; transition: opacity 400ms ease; }
+.xv-part.is-out .xv-edge { opacity: .55; }
+.xv-label line { stroke: #fff; stroke-width: 2; }
+.xv-label circle { fill: #C41E22; stroke: #fff; stroke-width: 2.5; }
+.xv-label text { fill: #fff; font: 700 30px var(--font-display); letter-spacing: .02em; paint-order: stroke; stroke: #C41E22; stroke-width: 10px; stroke-linejoin: round; }
+.xv-hole { fill: #0d0f12; opacity: 0; transition: opacity 300ms ease; }
+.xv-part.is-out .xv-hole { opacity: 1; }
