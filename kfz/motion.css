@@ -115,3 +115,19 @@
   .brand-name { font-size: 1.05rem; }
   .status-pill { display: none; }
 }
+
+/* Hero image: shatter into pieces */
+.hero-media.is-shatter { clip-path: none; animation: none; }
+.hero-media.is-shatter .img-wrap { position: relative; overflow: visible; }
+.hero-media.is-shatter .img-wrap img { visibility: hidden; animation: none; transform: none; }
+.shatter-grid { position: absolute; inset: 0; display: grid; z-index: 1; }
+.shatter-tile {
+  background-repeat: no-repeat;
+  will-change: transform, opacity;
+  opacity: 0;
+  transition: transform 900ms cubic-bezier(.2,.8,.2,1), opacity 700ms ease;
+  margin: 0 -1px -1px 0;
+}
+.shatter-grid.is-live .shatter-tile { transition: transform 380ms cubic-bezier(.2,.8,.2,1), opacity 300ms ease; }
+.hero-media.is-shatter::after { z-index: 2; }
+.hero-media.is-shatter .hero-caption { position: relative; z-index: 3; background: var(--bg-surface); }
