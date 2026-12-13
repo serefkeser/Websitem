@@ -1,5 +1,5 @@
 (() => {
-  const WHATSAPP_NUMBER = "4951029328745";
+  const WHATSAPP_NUMBER = "491775387210";
 
   const translations = {
     de: {
