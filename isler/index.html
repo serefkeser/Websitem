@@ -96,9 +96,24 @@ label.chk{display:flex;gap:6px;align-items:center;background:#fff;border:1px sol
 <script>
 const BA="https://www.arbeitsagentur.de/jobsuche/jobdetail/";
 const JE="https://www.jobexport.de/detail/";
+const SS="https://www.stepstone.de/stellenangebote--";
 const CATS={it:"IT / ERP / Bilgi güvenliği",depo:"Depo",yonetim:"Depo yönetimi / ekip lideri",proje:"Proje / IT / Planlama",web:"Web & sosyal medya",sofor:"Şoförlük / dağıtım",uretim:"Üretim",buro:"Büro / idari",market:"Market / satış"};
 // k=km y=yer a=adres p=pozisyon u=url i=işveren c=ücret g=kategori d=dil(az|en|tr|de|?) f=forklift(0 yok,1 istenebilir,2 sonradan) t=Türk işyeri s=kaynak n=not st=önerilen
 const J=[
+// ---- StepStone (13.12.2026) ----
+{k:12,y:"Hannover",a:"30179 Hannover (Picnic deposu)",p:"Lagerhelfer",u:SS+"Lagerhelfer-m-w-d-Hannover-Picnic-GmbH--14903559-inline.html",i:"Picnic GmbH",c:"14,31 €/saat",g:"depo",d:"?",f:0,s:"StepStone",n:"Bugün yayınlandı; ilanda dil şartı yok. Uluslararası (Hollanda) market firması.",st:1},
+{k:12,y:"Hannover",a:"30179 Hannover (Picnic deposu)",p:"Kommissionierer",u:SS+"Kommissionierer-m-w-d-Hannover-Picnic-GmbH--14903561-inline.html",i:"Picnic GmbH",c:"14,31 €/saat",g:"depo",d:"?",f:0,s:"StepStone",n:"Bugün yayınlandı; ilanda dil şartı yok."},
+{k:12,y:"Hannover",a:"30179 Hannover (Picnic deposu)",p:"Mitarbeiter Warenverräumung (raf yerleştirme)",u:SS+"Mitarbeiter-Warenverraeumung-m-w-d-Hannover-Picnic-GmbH--14903558-inline.html",i:"Picnic GmbH",c:"14,31 €/saat",g:"depo",d:"?",f:0,s:"StepStone",n:"Bugün yayınlandı."},
+{k:15,y:"Lehrte (Aligse)",a:"Lehrte OT Aligse (ALDI depo)",p:"Kommissionierer / Lagermitarbeiter",u:SS+"Kommissionierer-Lagermitarbeiter-m-w-d-in-Lehrte-OT-Aligse-Lehrte-OT-Aligse-ALDI-SE-Co-KG--14878413-inline.html",i:"ALDI SE & Co. KG",c:"",g:"depo",d:"?",f:1,s:"StepStone",n:"Elektrikli taşıma araçları kullanılıyor; ilanda dil şartı yok. ALDI'nin kendi kadrosu.",st:1},
+{k:16,y:"Isernhagen",a:"30916 Isernhagen",p:"Mitarbeitender in der Lagerlogistik",u:SS+"Mitarbeitender-in-der-Lagerlogistik-m-w-d-in-Isernhagen-Hannover-Hannover-Ludwig-Bertram-GmbH--14815542-inline.html",i:"Ludwig Bertram GmbH",c:"",g:"depo",d:"?",f:1,s:"StepStone",n:"Forklift tecrübesi 'olursa iyi'."},
+{k:9,y:"Sehnde",a:"31275 Sehnde",p:"Lagermitarbeiter / Helfer",u:SS+"Lagermitarbeiter-Helfer-m-w-d-31275-Sehnde-Juskys-Gruppe-GmbH--14614469-inline.html",i:"Juskys Gruppe GmbH",c:"",g:"depo",d:"az",f:0,s:"StepStone",n:"Sektör dışından gelen kabul; 'yeterli' Almanca."},
+{k:10,y:"Hannover",a:"Hannover (GOP Varieté)",p:"Mitarbeiter Lager, Logistik und Bühnenbild",u:SS+"Mitarbeiter-Lager-Logistik-und-Buehnenbild-m-w-d-Hannover-GOP-Entertainment-Group-GmbH-Co-KG--14618490-inline.html",i:"GOP Entertainment Group",c:"",g:"depo",d:"en",f:0,s:"StepStone",n:"'En az İngilizce' yeterli.",st:1},
+{k:10,y:"Hannover",a:"Hannover",p:"Produktionsmitarbeiter/in Fertigung",u:SS+"Produktionsmitarbeiter-in-Fertigung-m-w-d-Hannover-EGA-Leichtmetall-GmbH--11622661-inline.html",i:"EGA Leichtmetall GmbH",c:"",g:"uretim",d:"?",f:1,s:"StepStone",n:"Forklift belgesi 'ideal olarak'."},
+{k:10,y:"Hannover",a:"Hannover",p:"Produktionshelfer/in Holz",u:SS+"Produktionshelfer-in-Holzm-w-d-Hannover-Oakbrother-GmbH-Co-KG--14801129-inline.html",i:"Oakbrother GmbH",c:"",g:"uretim",d:"?",f:0,s:"StepStone",n:"Masif ahşap/epoksi mobilya üretimi."},
+{k:10,y:"Hannover",a:"Hannover",p:"Produktionsmitarbeiter",u:SS+"Produktionsmitarbeiter-m-w-d-Hannover-Dr-Rimpler-GmbH--14614466-inline.html",i:"Dr. Rimpler GmbH",c:"",g:"uretim",d:"?",f:0,s:"StepStone",n:""},
+{k:17,y:"Harsum",a:"Harsum",p:"Produktionsmitarbeiter",u:SS+"Produktionsmitarbeiter-m-w-d-Harsum-Piening-GmbH--14904150-inline.html",i:"Piening GmbH",c:"18,00 €/saat",g:"uretim",d:"?",f:0,s:"StepStone",n:"Bugün yayınlandı; iyi saat ücreti."},
+{k:15,y:"Wunstorf / Hannover",a:"Wunstorf / Hannover",p:"Auslieferungsfahrer (teslimat şoförü)",u:SS+"Auslieferungsfahrer-m-w-d-Wunstorf-Hannover-APEX-Way-GmbH--13515379-inline.html",i:"APEX Way GmbH",c:"",g:"sofor",d:"?",f:0,s:"StepStone",n:"Bugün yayınlandı."},
+{k:10,y:"Hannover",a:"Hannover",p:"Lader – Kommunale Sammlung (çöp toplama)",u:SS+"Lader-Kommunale-Sammlung-m-w-d-Hannover-REMONDIS-GmbH-Co-KG-Region-Nord--14841719-inline.html",i:"REMONDIS",c:"",g:"uretim",d:"?",f:0,s:"StepStone",n:"Fiziksel iş; özgeçmiş/ön yazı gerekmiyor."},
 // ---- IT / ERP (CIO CV'ye göre) ----
 // ---- ÖNERİLENLER / yönetim & proje ----
 {k:4,y:"Hannover (EXPO-Park)",a:"30539 Hannover, IKEA EXPO-Park",p:"Teamleiterassistent Logistik (ekip lideri yardımcısı)",u:BA+"16971-501244349-S",i:"IKEA Deutschland",c:"",g:"yonetim",d:"en",f:2,s:"Arbeitsagentur",n:"Temel İngilizce yeterli; forklift belgesi sonradan.",st:1},
