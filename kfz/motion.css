@@ -130,3 +130,9 @@
 .xv-label text { fill: #fff; font: 700 var(--xv-font, 30px) var(--font-display); letter-spacing: .02em; paint-order: stroke; stroke: #C41E22; stroke-width: 10px; stroke-linejoin: round; }
 .xv-hole { fill: #0d0f12; opacity: 0; transition: opacity 300ms ease; }
 .xv-part.is-out .xv-hole { opacity: 1; }
+
+/* Classics race */
+.peak-showcase.is-race { position: relative; }
+.peak-showcase.is-race img { visibility: hidden; }
+.rc { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rc-glow { opacity: 0; mix-blend-mode: screen; }

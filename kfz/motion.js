@@ -218,4 +218,77 @@
     ],
   });
 
+
+  /* Classics photo: red car comes down from the lift, then both race away */
+  (() => {
+    const fig = document.querySelector(".peak-showcase");
+    const img = fig && fig.querySelector("img");
+    if (!img || reduce) return;
+    fig.classList.add("is-race");
+    const SRC = img.getAttribute("src"), PLATE = "assets/classics-empty.jpg";
+    const W = "M163,460 L161,504 L173,551 L194,570 L221,569 L254,579 L279,607 L292,630 L300,634 L341,627 L351,605 L368,609 L561,604 L612,589 L664,532 L654,487 L638,455 L596,439 L511,413 L476,371 L421,349 L298,351 L241,364 L197,400Z", R = "M617,417 L646,457 L654,462 L693,470 L727,467 L748,462 L854,462 L884,492 L903,494 L951,490 L966,460 L1005,462 L1021,482 L1030,487 L1074,486 L1090,467 L1106,441 L1152,438 L1164,435 L1177,408 L1177,403 L1161,373 L1131,341 L1072,329 L999,324 L957,305 L901,286 L799,286 L735,302 L654,335 L621,373Z", POSTS = "M693,148 L733,148 L734,520 L752,562 L672,562 L690,520Z M967,185 L1004,185 L1005,520 L1024,527 L956,527 L966,500Z";
+    const glow = (x, y, r) => `<circle class="rc-glow" cx="${x}" cy="${y}" r="${r}" fill="url(#rc-g)"/>`;
+    let lines = "";
+    for (let i = 0; i < 14; i++) { const y = 330 + Math.random() * 380, w = 120 + Math.random() * 260; lines += `<rect x="${Math.random() * 1344}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${(1 + Math.random() * 2.5).toFixed(1)}" rx="1.5"/>`; }
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 1344 756");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    svg.setAttribute("class", "rc");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = `<defs>
+        <radialGradient id="rc-g"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".35" stop-color="#fff6d8" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <filter id="rc-bg" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
+        <filter id="rc-bw" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="0 0"/></filter>
+        <filter id="rc-br" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="0 0"/></filter>
+        <clipPath id="rc-cw"><path d="${W}"/></clipPath><clipPath id="rc-cr"><path d="${R}"/></clipPath><clipPath id="rc-cp"><path d="${POSTS}"/></clipPath>
+      </defs>
+      <image href="${PLATE}" width="1344" height="756" filter="url(#rc-bg)"/>
+      <g class="rc-red"><g filter="url(#rc-br)"><image href="${SRC}" width="1344" height="756" clip-path="url(#rc-cr)"/></g>${glow(988, 375, 46)}${glow(1120, 368, 40)}</g>
+      <image href="${SRC}" width="1344" height="756" clip-path="url(#rc-cp)"/>
+      <g class="rc-white"><g filter="url(#rc-bw)"><image href="${SRC}" width="1344" height="756" clip-path="url(#rc-cw)"/></g>${glow(398, 497, 52)}${glow(622, 482, 46)}</g>
+      <g class="rc-lines" fill="#fff">${lines}</g>
+      <image class="rc-orig" href="${SRC}" width="1344" height="756"/>`;
+    fig.appendChild(svg);
+    const q = (s) => svg.querySelector(s);
+    const red = q(".rc-red"), white = q(".rc-white"), linesG = q(".rc-lines"), orig = q(".rc-orig");
+    const bgB = q("#rc-bg feGaussianBlur"), bwB = q("#rc-bw feGaussianBlur"), brB = q("#rc-br feGaussianBlur");
+    const glows = svg.querySelectorAll(".rc-glow");
+    const clamp = (x) => Math.max(0, Math.min(1, x));
+    const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const T = { hold: 1500, down: 1900, wait: 900, go: 1500, back: 600, rest: 900 };
+    const CYCLE = T.hold + T.down + T.wait + T.go + T.back + T.rest;
+    let visible = true, start = performance.now();
+    if ("IntersectionObserver" in window) new IntersectionObserver((en) => {
+      const v = en[0].isIntersecting;
+      if (v && !visible) start = performance.now();
+      visible = v;
+    }, { threshold: 0.25 }).observe(fig);
+    const frame = (now) => {
+      requestAnimationFrame(frame);
+      if (!visible) return;
+      let ms = (now - start) % CYCLE;
+      const down = io(clamp((ms - T.hold) / T.down));
+      const bounce = down >= 1 ? Math.sin(clamp((ms - T.hold - T.down) / 350) * Math.PI) * -5 : 0;
+      const wStart = T.hold + T.down;
+      const flash = ms > wStart && ms < wStart + T.wait ? (Math.sin(((ms - wStart) / T.wait) * Math.PI * 4) > 0 ? 1 : 0.25) : 0;
+      const shake = 0;
+      const gStart = wStart + T.wait;
+      const g = clamp((ms - gStart) / T.go), gw = Math.pow(g, 2.6), gr = Math.pow(clamp((ms - gStart - 150) / T.go), 2.6);
+      const back = clamp((ms - gStart - T.go) / T.back);
+      // red: down from the lift (+82px) then away to the right
+      red.setAttribute("transform", `translate(${(gr * 1250 + shake).toFixed(1)},${(down * 82 + bounce).toFixed(1)})`);
+      // white: away to the front-right, growing as it comes closer
+      const s = 1 + gw * 0.45;
+      white.setAttribute("transform", `translate(${(gw * 1150 + shake).toFixed(1)},${(gw * 170).toFixed(1)}) translate(410,500) scale(${s.toFixed(3)}) translate(-410,-500)`);
+      bwB.setAttribute("stdDeviation", `${(gw * 40).toFixed(1)} 0`);
+      brB.setAttribute("stdDeviation", `${(gr * 40).toFixed(1)} 0`);
+      bgB.setAttribute("stdDeviation", `${(g > 0 ? Math.min(1, g * 3) * 10 : 0).toFixed(1)} 0`);
+      glows.forEach((el) => (el.style.opacity = (g > 0 ? 1 : flash).toString()));
+      linesG.style.opacity = (Math.sin(g * Math.PI) * 0.8).toFixed(2);
+      linesG.setAttribute("transform", `translate(${(-g * 900).toFixed(0)},0)`);
+      orig.style.opacity = ms < T.hold ? 1 : back > 0 ? io(back).toFixed(3) : 0;
+    };
+    requestAnimationFrame(frame);
+  })();
+
 })();
