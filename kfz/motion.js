@@ -104,88 +104,118 @@
   onScroll();
 
 
-  /* Hero: exploded view cut out of the brake photo */
-  const heroMedia = document.querySelector(".hero-media");
-  const heroWrap = heroMedia && heroMedia.querySelector(".img-wrap");
-  const heroImg = heroWrap && heroWrap.querySelector("img");
-  if (heroImg) {
-    heroMedia.classList.add("is-exploded");
-    const SRC = heroImg.getAttribute("src");
-    const E = (cx, cy, rx, ry) => `M${cx - rx},${cy} a${rx},${ry} 0 1 0 ${2 * rx},0 a${rx},${ry} 0 1 0 ${-2 * rx},0Z`;
-    // [id, clip path, dx, dy, scale, de, tr, anchor(x,y), label(x,y)]
-    const parts = [
-      ["disc", E(768, 381, 146, 264) + E(702, 383, 80, 140), 120, -18, 1, "Bremsscheibe", "Fren diski", [880, 210], [1010, 120]],
-      ["caliper", "M590,168 L642,164 L652,200 L628,240 L628,520 L602,548 L560,532 L538,440 L544,300 L556,228Z", -110, -150, 1.04, "Bremssattel", "Fren kaliperi", [590, 300], [330, 70]],
-      ["hat", E(702, 383, 80, 140) + E(687, 388, 46, 60), -40, 6, 1.05, "Radnabe", "Porya", [705, 520], [760, 760]],
-      ["hub", E(687, 388, 46, 60), -150, -40, 1.1, "Radlager & Achse", "Rulman & aks", [600, 360], [540, 660]],
-      ["wrench", "M0,377 L169,430 L312,391 L430,397 L534,377 L573,349 L651,364 L683,377 L683,417 L612,417 L579,456 L579,547 L521,579 L430,677 L430,729 L351,794 L260,833 L182,864 L0,864Z", -240, 200, 1.06, "Drehmomentschlüssel", "Tork anahtarı", [560, 380], [230, 470]],
-    ];
-    const NS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(NS, "svg");
+  /* Exploded views cut out of photos */
+  const E = (cx, cy, rx, ry) => `M${cx - rx},${cy} a${rx},${ry} 0 1 0 ${2 * rx},0 a${rx},${ry} 0 1 0 ${-2 * rx},0Z`;
+  const explode = (media, cfg) => {
+    const wrap = media && media.querySelector(".img-wrap");
+    const img = wrap && wrap.querySelector("img");
+    if (!img) return;
+    media.classList.add("is-exploded");
+    const SRC = img.getAttribute("src");
+    const uid = cfg.id;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 1152 864");
     svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
     svg.setAttribute("class", "xv");
     svg.setAttribute("aria-hidden", "true");
-    let html = `<defs><filter id="xv-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
-      <filter id="xv-blur"><feGaussianBlur stdDeviation="0"/></filter>`;
-    const HANDS = parts[4][1];
-    parts.forEach((p) => (html += `<mask id="xv-c-${p[0]}" maskUnits="userSpaceOnUse" x="0" y="0" width="1152" height="864"><path fill="#fff" fill-rule="evenodd" d="${p[1]}"/>${p[0] === "wrench" ? "" : `<path fill="#000" d="${HANDS}"/>`}</mask>`));
-    html += `</defs><image class="xv-base" href="${SRC}" width="1152" height="864" filter="url(#xv-blur)"/><rect class="xv-shade" width="1152" height="864"/>`;
-    parts.forEach((p) => (html += `<g class="xv-part" data-id="${p[0]}"><g class="xv-in">${p[0] === "disc" ? `<path class="xv-hole" d="${E(702, 383, 80, 140)}"/>` : ""}<image href="${SRC}" width="1152" height="864" mask="url(#xv-c-${p[0]})"/><path class="xv-edge" fill-rule="evenodd" d="${p[1]}"/></g></g>`));
-    parts.forEach((p) => (html += `<g class="xv-label" data-id="${p[0]}"><line/><circle r="6"/><text></text></g>`));
+    svg.style.setProperty("--xv-font", cfg.font + "px");
+    const P = cfg.parts;
+    let html = `<defs><filter id="${uid}-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter><filter id="${uid}-blur"><feGaussianBlur stdDeviation="0"/></filter>`;
+    P.forEach((p) => {
+      const cut = (p.minus || []).map((id) => `<path fill="#000" fill-rule="evenodd" d="${P.find((q) => q.id === id).d}"/>`).join("");
+      html += `<mask id="${uid}-m-${p.id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1152" height="864"><path fill="#fff" fill-rule="evenodd" d="${p.d}"/>${cut}</mask>`;
+    });
+    html += `</defs><image href="${SRC}" width="1152" height="864" filter="url(#${uid}-blur)"/><rect class="xv-shade" width="1152" height="864"/>`;
+    P.forEach((p) => (html += `<g class="xv-part" data-id="${p.id}"><g class="xv-in">${p.hole ? `<path class="xv-hole" d="${p.hole}"/>` : ""}<image href="${SRC}" width="1152" height="864" mask="url(#${uid}-m-${p.id})"/><path class="xv-edge" fill-rule="evenodd" d="${p.d}"/></g></g>`));
+    P.forEach((p) => (html += `<g class="xv-label" data-id="${p.id}"><line/><circle r="6"/><text></text></g>`));
     svg.innerHTML = html;
-    heroWrap.appendChild(svg);
-    const blur = svg.querySelector("#xv-blur feGaussianBlur");
-    const shade = svg.querySelector(".xv-shade");
+    wrap.appendChild(svg);
+    const blur = svg.querySelector("feGaussianBlur"), shade = svg.querySelector(".xv-shade");
     const els = {};
-    parts.forEach((p) => (els[p[0]] = { g: svg.querySelector(`.xv-part[data-id="${p[0]}"]`), in: svg.querySelector(`.xv-part[data-id="${p[0]}"] .xv-in`), L: svg.querySelector(`.xv-label[data-id="${p[0]}"]`) }));
-
+    P.forEach((p) => (els[p.id] = { g: svg.querySelector(`.xv-part[data-id="${p.id}"]`), L: svg.querySelector(`.xv-label[data-id="${p.id}"]`) }));
+    els.ins = {};
+    P.forEach((p) => (els[p.id].in = els[p.id].g.querySelector(".xv-in")));
     const setLang = () => {
       const tr = document.documentElement.lang === "tr";
-      parts.forEach((p) => (els[p[0]].L.querySelector("text").textContent = tr ? p[6] : p[5]));
+      P.forEach((p) => (els[p.id].L.querySelector("text").textContent = tr ? p.tr : p.de));
     };
     setLang();
     new MutationObserver(setLang).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-
     const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
     const clamp = (x) => Math.max(0, Math.min(1, x));
     const render = (t) => {
       blur.setAttribute("stdDeviation", (t * 6).toFixed(2));
+      if (cfg.zoom) {
+        const z = ease(clamp(t * 1.2)), Z = cfg.zoom;
+        svg.setAttribute("viewBox", [Z[0] * z, Z[1] * z, 1152 + (Z[2] - 1152) * z, 864 + (Z[3] - 864) * z].map((v) => v.toFixed(1)).join(" "));
+      }
       shade.style.opacity = (t * 0.62).toFixed(3);
-      parts.forEach((p, i) => {
-        const e = ease(clamp(t * 1.4 - i * 0.08));
-        const o = els[p[0]];
-        const dx = p[2] * e, dy = p[3] * e, sc = 1 + (p[4] - 1) * e;
-        const [ax0, ay0] = p[7];
+      P.forEach((p, i) => {
+        const e = ease(clamp(t * 1.4 - i * (0.4 / P.length)));
+        const o = els[p.id];
+        const dx = p.move[0] * e, dy = p.move[1] * e, sc = 1 + ((p.scale || 1) - 1) * e;
+        const [ax0, ay0] = p.at;
         o.g.setAttribute("transform", `translate(${dx.toFixed(1)},${dy.toFixed(1)})`);
-        o.in.setAttribute("transform", `translate(${ax0},${ay0}) scale(${sc.toFixed(3)}) translate(${-ax0},${-ay0})`);
-        o.g.style.filter = e > 0.02 ? "url(#xv-sh)" : "none";
+        o.in.setAttribute("transform", `translate(${ax0},${ay0}) scale(${sc.toFixed(3)}) rotate(${((p.rot || 0) * e).toFixed(2)}) translate(${-ax0},${-ay0})`);
+        o.g.style.filter = e > 0.02 ? `url(#${uid}-sh)` : "none";
         o.g.classList.toggle("is-out", e > 0.5);
         const le = clamp((t - 0.8) / 0.2);
-        const ax = ax0 + dx, ay = ay0 + dy, [lx, ly] = p[8];
+        const ax = ax0 + dx, ay = ay0 + dy, [lx, ly] = p.label;
         o.L.style.opacity = le.toFixed(2);
         const ln = o.L.querySelector("line");
         ln.setAttribute("x1", ax); ln.setAttribute("y1", ay);
         ln.setAttribute("x2", (ax + (lx - ax) * le).toFixed(1)); ln.setAttribute("y2", (ay + (ly - ay) * le).toFixed(1));
         const c = o.L.querySelector("circle"); c.setAttribute("cx", ax); c.setAttribute("cy", ay);
         const tx = o.L.querySelector("text");
-        tx.setAttribute("x", lx); tx.setAttribute("y", ly + (ly < ay ? -12 : 30)); tx.setAttribute("text-anchor", "middle");
+        tx.setAttribute("x", lx); tx.setAttribute("y", ly + (ly < ay ? -12 : cfg.font));
+        tx.setAttribute("text-anchor", "middle");
       });
     };
     if (reduce) { render(1); return; }
     const HOLD0 = 1600, OUT = 2400, HOLD1 = 3800, IN = 1900, CYCLE = HOLD0 + OUT + HOLD1 + IN;
-    let hover = false, start = performance.now(), last = 0;
+    let hover = false, visible = true, start = performance.now() - (cfg.offset || 0), last = -1;
     const frame = (now) => {
+      requestAnimationFrame(frame);
+      if (!visible) return;
       const ms = (now - start) % CYCLE;
       let t = ms < HOLD0 ? 0 : ms < HOLD0 + OUT ? (ms - HOLD0) / OUT : ms < HOLD0 + OUT + HOLD1 ? 1 : 1 - (ms - HOLD0 - OUT - HOLD1) / IN;
-      if (hover) { t = Math.min(1, last + 0.02); start = now - (HOLD0 + OUT + 10); }
-      if (Math.abs(t - last) > 0.0005 || t === 0 || t === 1) render(t);
+      if (hover) { t = Math.min(1, Math.max(0, last) + 0.02); start = now - (HOLD0 + OUT + 10); }
+      if (Math.abs(t - last) > 0.0005) render(t);
       last = t;
-      requestAnimationFrame(frame);
     };
-    heroMedia.addEventListener("mouseenter", () => (hover = true));
-    heroMedia.addEventListener("mouseleave", () => (hover = false));
+    media.addEventListener("mouseenter", () => (hover = true));
+    media.addEventListener("mouseleave", () => (hover = false));
+    if ("IntersectionObserver" in window) new IntersectionObserver((en) => (visible = en[0].isIntersecting)).observe(media);
+    render(0);
     requestAnimationFrame(frame);
-  }
+  };
+
+  // Top photo: the car — body panels, glass, lights and wheels
+  explode(document.querySelector(".hero-media"), {
+    id: "xcar", font: 26, zoom: [200, 266, 800, 600],
+    parts: [
+      { id: "hood", d: "M342.0,534.0 L382.0,504.0 L427.0,491.5 L487.0,481.5 L542.0,481.5 L622.0,486.5 L667.0,491.5 L632.0,534.0 L602.0,546.5 L492.0,556.5 L417.0,551.5 L362.0,549.0Z", minus: ["wind", "lights"], move: [0, -110], scale: 1.02, at: [480, 510], label: [300, 372], de: "Motorhaube", tr: "Motor kaputu" },
+      { id: "door", d: "M684.5,486.5 L747.0,486.5 L757.0,509.0 L762.0,549.0 L757.0,594.0 L687.0,606.5 L674.5,599.0 L667.0,534.0 L672.0,504.0Z", minus: ["side"], move: [130, 30], scale: 1.05, at: [715, 560], label: [950, 500], de: "Tür", tr: "Kapı" },
+      { id: "wind", d: "M482.0,479.0 L512.0,429.0 L572.0,421.5 L682.0,424.0 L684.5,484.0 L627.0,481.5 L542.0,479.0Z", move: [-40, -105], scale: 1.03, at: [560, 445], label: [440, 310], de: "Windschutzscheibe", tr: "Ön cam" },
+      { id: "side", d: "M689.5,424.0 L727.0,421.5 L767.0,434.0 L797.0,469.0 L792.0,481.5 L742.0,481.5 L692.0,486.5Z", move: [40, -105], scale: 1.03, at: [745, 450], label: [880, 310], de: "Seitenscheiben", tr: "Yan camlar" },
+      { id: "bumper", d: "M327.0,569.0 L364.5,551.5 L487.0,556.5 L492.0,579.0 L572.0,581.5 L602.0,584.0 L607.0,619.0 L587.0,656.5 L512.0,661.5 L432.0,656.5 L357.0,644.0 L327.0,624.0Z", minus: ["lights", "fw"], move: [-110, 70], scale: 1.06, at: [450, 625], label: [320, 800], de: "Stoßfänger", tr: "Tampon" },
+      { id: "lights", d: "M484.5,556.5 L542.0,549.0 L597.0,545.0 L587.0,569.0 L552.0,579.0 L492.0,576.5Z M337.0,536.5 L364.5,549.0 L362.0,566.5 L337.0,564.0Z", move: [-150, 0], scale: 1.12, at: [540, 565], label: [300, 500], de: "Scheinwerfer", tr: "Farlar" },
+      { id: "fw", d: E(636, 618, 31, 63), move: [80, 110], scale: 1.08, rot: 8, at: [636, 660], label: [600, 815], de: "Reifen & Felge", tr: "Lastik & jant" },
+      { id: "rw", d: E(795, 565, 23, 48), move: [100, 80], scale: 1.06, at: [800, 600], label: [920, 790], de: "Hinterrad", tr: "Arka teker" },
+    ],
+  });
+
+  // Services photo: brake disc with torque wrench
+  const BR_HANDS = "M0,377 L169,430 L312,391 L430,397 L534,377 L573,349 L651,364 L683,377 L683,417 L612,417 L579,456 L579,547 L521,579 L430,677 L430,729 L351,794 L260,833 L182,864 L0,864Z";
+  explode(document.querySelector(".sticky-card"), {
+    id: "xbrake", font: 40, offset: 2500,
+    parts: [
+      { id: "disc", d: E(768, 381, 146, 264) + E(702, 383, 80, 140), hole: E(702, 383, 80, 140), minus: ["wrench"], move: [120, -18], at: [880, 210], label: [920, 110], de: "Bremsscheibe", tr: "Fren diski" },
+      { id: "caliper", d: "M590,168 L642,164 L652,200 L628,240 L628,520 L602,548 L560,532 L538,440 L544,300 L556,228Z", minus: ["wrench"], move: [-110, -150], scale: 1.04, at: [590, 300], label: [330, 70], de: "Bremssattel", tr: "Fren kaliperi" },
+      { id: "hat", d: E(702, 383, 80, 140) + E(687, 388, 46, 60), minus: ["wrench"], move: [-40, 6], scale: 1.05, at: [705, 520], label: [760, 780], de: "Radnabe", tr: "Porya" },
+      { id: "hub", d: E(687, 388, 46, 60), minus: ["wrench"], move: [-150, -40], scale: 1.1, at: [600, 360], label: [540, 690], de: "Radlager & Achse", tr: "Rulman & aks" },
+      { id: "wrench", d: BR_HANDS, move: [-240, 200], scale: 1.06, at: [560, 380], label: [330, 470], de: "Drehmomentschlüssel", tr: "Tork anahtarı" },
+    ],
+  });
 
 })();
