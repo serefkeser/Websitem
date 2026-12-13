@@ -70,9 +70,8 @@ label.chk{display:flex;gap:6px;align-items:center;background:#fff;border:1px sol
  <div class="row chips" id="cats"></div>
  <div class="row chips">
   <label class="chk"><input type="checkbox" id="fTr"> 🇹🇷 Türk işyeri / Türkçe</label>
-  <label class="chk"><input type="checkbox" id="fEn"> 🇬🇧 İngilizce yeterli</label>
-  <label class="chk"><input type="checkbox" id="fNoDe"> İyi Almanca isteyenleri gizle</label>
-  <label class="chk"><input type="checkbox" id="fNoFk"> Forklift isteyenleri gizle</label>
+  <label class="chk"><input type="checkbox" id="fEn"> 🇬🇧 Temel İngilizce yeterli</label>
+    <label class="chk"><input type="checkbox" id="fNoFk"> Forklift isteyenleri gizle</label>
   <label class="chk"><input type="checkbox" id="fStar"> ⭐ Sadece önerilenler</label>
   <select id="fStat"><option value="">Durum: hepsi</option><option>Bakılacak</option><option>Başvuruldu</option><option>Görüşme</option><option>Red</option><option>Kabul</option><option value="__hide">Red olanları gizle</option></select>
   <select id="fSrc"><option value="">Kaynak: hepsi</option></select>
@@ -87,7 +86,7 @@ label.chk{display:flex;gap:6px;align-items:center;background:#fff;border:1px sol
   <h2>Kısa notlar</h2>
   <ul>
    <li><b>Mesafeler</b> Laatzen'den yaklaşık km'dir. Personel firması (Zeitarbeit) ilanlarında sokak adresi çoğu zaman verilmiyor; o zaman başvuru ofisinin adresi yazıldı.</li>
-   <li><b>"İyi Almanca"</b> etiketli ilanlar şu an zor; Almanca ilerledikçe tekrar bakın. <b>"Forklift sonradan"</b> = belgeyi işe girdikten sonra aldırıyorlar.</li>
+   <li>İyi Almanca veya iyi İngilizce isteyen ilanlar listeden çıkarıldı; kalanlar Almanca az / Türkçe / temel İngilizce ile başvurulabilecek ya da dil şartı belirtilmemiş ilanlar. <b>"Forklift sonradan"</b> = belgeyi işe girdikten sonra aldırıyorlar.</li>
    <li><b>Durum</b> seçimleri sadece bu tarayıcıda saklanır (başka cihazda görünmez).</li>
    <li>Facebook grupları (ör. Hannover Türkleri) giriş gerektirdiği için buraya alınamadı; oralara siz bakın. almanilan.com ve turkiye.de'de Hannover için güncel (2026) ilan yok.</li>
   </ul>
@@ -101,25 +100,14 @@ const CATS={it:"IT / ERP / Bilgi güvenliği",depo:"Depo",yonetim:"Depo yönetim
 // k=km y=yer a=adres p=pozisyon u=url i=işveren c=ücret g=kategori d=dil(az|en|tr|de|?) f=forklift(0 yok,1 istenebilir,2 sonradan) t=Türk işyeri s=kaynak n=not st=önerilen
 const J=[
 // ---- IT / ERP (CIO CV'ye göre) ----
-{k:5,y:"Sarstedt",a:"Karl-Schiller-Straße 1-3, 31157 Sarstedt",p:"IT Coordinator",u:BA+"19663-0067914422-S",i:"Kelvion PHE GmbH",c:"",g:"it",d:"en",f:0,s:"Arbeitsagentur",n:"Uluslararası firma; Almanca ve İngilizce iletişim isteniyor. BT yöneticiliği geçmişinize çok uygun, Laatzen'e 5 km.",st:1},
-{k:5,y:"Sarstedt",a:"31157 Sarstedt",p:"OPX Engineer / Operational Excellence (süreç iyileştirme)",u:BA+"19663-0068472272-S",i:"Kelvion Brazed PHE",c:"",g:"it",d:"en",f:0,s:"Arbeitsagentur",n:"İyi İngilizce; Power BI / Visio bilgisi isteniyor."},
-{k:15,y:"Hannover",a:"Hannover",p:"IT-Leiter (BT müdürü)",u:BA+"12688-REG-48268-RJA-S",i:"Ganz Einfach GmbH",c:"100.000 €/yıl",g:"it",d:"de",f:0,s:"Arbeitsagentur",n:"Tam CIO profiliniz; büyük ihtimalle iyi Almanca gerekir.",st:1},
-{k:12,y:"Hannover",a:"30179 Hannover",p:"IT-Leiter (BT müdürü)",u:BA+"12160-13950105-S",i:"akut… Kompetente Lösungen",c:"90.000–100.000 €/yıl",g:"it",d:"de",f:0,s:"Arbeitsagentur",n:"Personel firması aracılığıyla; dil şartını sorun."},
 {k:10,y:"Hannover",a:"Hannover (evden çalışma mümkün)",p:"Microsoft Dynamics 365 Consultant",u:BA+"13644-302869-S",i:"Capgemini",c:"",g:"it",d:"?",f:0,s:"Arbeitsagentur",n:"Dynamics AX/365 deneyiminize birebir uygun; uluslararası firma.",st:1},
-{k:47,y:"Braunschweig",a:"Mittelweg 7, 38106 Braunschweig",p:"ERP Consultant MS Dynamics 365 Business Central",u:BA+"10001-1002467069-S",i:"bitformer GmbH",c:"",g:"it",d:"de",f:0,s:"Arbeitsagentur",n:"Almanca + iyi İngilizce."},
 {k:10,y:"Hannover",a:"Hannover",p:"Power BI Developer",u:BA+"13319-905657%252F1_8226CS-S",i:"Hays",c:"",g:"it",d:"?",f:0,s:"Arbeitsagentur",n:"Power BI / Qlik geçmişinize uygun."},
-{k:10,y:"Hannover",a:"Hannover",p:"Business Analyst",u:BA+"13319-905694%252F1_8234CS-S",i:"Hays",c:"",g:"it",d:"de",f:0,s:"Arbeitsagentur",n:"Çok iyi Almanca ve İngilizce."},
 {k:12,y:"Hannover",a:"Vahrenwalder Str. 315a, 30179 Hannover",p:"E-Commerce Manager (Senior)",u:BA+"10001-1003818060-S",i:"iGo3D GmbH",c:"60.000–100.000 €/yıl",g:"it",d:"?",f:0,s:"Arbeitsagentur",n:"E-ticaret + web becerilerinize uygun."},
-{k:16,y:"Isernhagen",a:"Imkerstr. 4, 30916 Isernhagen",p:"eCommerce Operations Manager – Street One / CECIL",u:BA+"10001-1004029291-S",i:"CBR Service GmbH",c:"",g:"it",d:"de",f:0,s:"Arbeitsagentur",n:"Müzakere düzeyinde Almanca."},
 {k:10,y:"Hannover",a:"Hannover (evden çalışma mümkün)",p:"Datenschutz-Consultant (veri koruma danışmanı)",u:BA+"10001-1003392287-S",i:"scope & focus GmbH",c:"",g:"it",d:"?",f:0,s:"Arbeitsagentur",n:"GDPR-DPO ve ISO 27701 sertifikalarınıza uygun."},
 {k:10,y:"Hannover",a:"Hannover (evden çalışma mümkün)",p:"IT-Consultant Informationssicherheit",u:BA+"13644-121033-S",i:"adesso",c:"",g:"it",d:"?",f:0,s:"Arbeitsagentur",n:"ISO 27001 / CEH geçmişinize uygun."},
-{k:10,y:"Hannover",a:"Hannover",p:"Experte IT-Governance & Projektmanagement",u:BA+"20079-aTqhGfmH-S",i:"Finanz Informatik",c:"",g:"it",d:"de",f:0,s:"Arbeitsagentur",n:"PMP + BT yönetişimi; Almanca muhtemelen şart."},
-{k:10,y:"Hannover",a:"Hannover",p:"Security Lead (uzaktan)",u:"https://englishjobs.de/in/hannover",i:"David Kennedy Recruitment",c:"",g:"it",d:"en",f:0,s:"englishjobs",n:"İngilizce ilan, uzaktan çalışma."},
 // ---- ÖNERİLENLER / yönetim & proje ----
-{k:4,y:"Hannover (EXPO-Park)",a:"30539 Hannover, IKEA EXPO-Park",p:"Teamleiter Logistik Outbound (lojistik ekip lideri)",u:BA+"16971-494570902-S",i:"IKEA Deutschland",c:"",g:"yonetim",d:"en",f:2,s:"Arbeitsagentur",n:"İyi İngilizce isteniyor; forklift belgesini işe girince aldırıyorlar. Laatzen'e çok yakın.",st:1},
 {k:4,y:"Hannover (EXPO-Park)",a:"30539 Hannover, IKEA EXPO-Park",p:"Teamleiterassistent Logistik (ekip lideri yardımcısı)",u:BA+"16971-501244349-S",i:"IKEA Deutschland",c:"",g:"yonetim",d:"en",f:2,s:"Arbeitsagentur",n:"Temel İngilizce yeterli; forklift belgesi sonradan.",st:1},
 {k:0,y:"Laatzen",a:"Laatzen (sokak ilanda yok)",p:"Lagerleiter (depo şefi)",u:"https://www.kimeta.de/display-job/koetter-gmbh-co-kg-verwaltungsdienstleistungen/lagerleiter-m-w-d/966742992.html",i:"KÖTTER",c:"24–26 €/saat'ten başlayan",g:"yonetim",d:"?",f:0,s:"kimeta",n:"Laatzen içinde, yüksek saat ücreti. Dil şartını ilanda kontrol edin.",st:1},
-{k:20,y:"Seelze",a:"30926 Seelze",p:"Disponent Packmittel & Bestandsmanagement (stok planlama)",u:BA+"12384-987734770-S",i:"Actief Personalmanagement",c:"25,00 €/saat",g:"proje",d:"de",f:0,s:"Arbeitsagentur",n:"SAP (MM) + Excel, iyi Almanca ve İngilizce. ERP geçmişinize uygun.",st:1},
 {k:10,y:"Lehrte / Sehnde / Hannover",a:"31275 Lehrte, 31319 Sehnde veya 30175 Hannover",p:"Kaufmännischer Helfer für die Logistik (lojistik ofis)",u:BA+"10001-1004143576-S",i:"Personalhaus Bielefeld",c:"",g:"buro",d:"az",f:0,s:"Arbeitsagentur",n:"Sektör dışından gelen kabul; bilgisayar başı lojistik işi.",st:1},
 {k:20,y:"Langenhagen",a:"30855 Langenhagen (Dachser)",p:"Teamkoordinator Warehouse Nachtschicht Food Logistic",u:"https://jobs.meinestadt.de/langenhagen-hannover/premium?id=100016109723",i:"DACHSER SE",c:"",g:"yonetim",d:"?",f:0,s:"meinestadt",n:"Gece vardiyası ekip koordinatörü."},
 {k:20,y:"Langenhagen",a:"30855 Langenhagen",p:"Depotmanager",u:"https://jobs.meinestadt.de/langenhagen-hannover/premium?id=100016048218",i:"nox Germany",c:"",g:"yonetim",d:"?",f:0,s:"meinestadt",n:"Depo müdürü."},
@@ -128,20 +116,13 @@ const J=[
 {k:15,y:"Lehrte",a:"Lehrte",p:"Teamleitung Lager",u:"https://www.kimeta.de/stellenangebot/fiege-logistik-holding-stiftung-co-kg-fiege-gruppe/teamleitung-lager-m-w-d/996707005.html",i:"FIEGE Logistik",c:"",g:"yonetim",d:"?",f:0,s:"kimeta",n:""},
 {k:10,y:"Hannover",a:"Hannover",p:"Lagerleiter / Teamleiter Lager",u:"https://jobs.meinestadt.de/hannover/standard?id=260643567",i:"Baustoff-Centrum Linnenbecker",c:"",g:"yonetim",d:"?",f:1,s:"meinestadt",n:"Forklift belgesi isteniyor."},
 {k:22,y:"Hildesheim",a:"Hildesheim",p:"Schichtleiter Lager & Automatisierung",u:"https://jobs.meinestadt.de/hildesheim/standard?id=260590687",i:"Transgourmet",c:"Tarife üstü + prim",g:"yonetim",d:"?",f:0,s:"meinestadt",n:""},
-{k:5,y:"Sarstedt",a:"Am Teinkamp 9, 31157 Sarstedt",p:"Lagerleiter",u:BA+"10001-1003889860-S",i:"Party Rent Hannover",c:"",g:"yonetim",d:"de",f:0,s:"Arbeitsagentur",n:"İyi Almanca + MS Office."},
-{k:6,y:"Sarstedt",a:"Helperder Str. 1, 31157 Sarstedt",p:"Teamleitung Kundenservice Kontraktlogistik",u:BA+"10001-1004013697-S",i:"Raben Trans European",c:"51.000–54.000 €/yıl",g:"yonetim",d:"de",f:0,s:"Arbeitsagentur",n:"Çok iyi Almanca + iyi İngilizce şart."},
 {k:20,y:"Langenhagen",a:"Flughafenstr. 12, 30855 Langenhagen",p:"Teamleitung Logistik",u:BA+"10001-1003775371-S",i:"e-Shuttle AG",c:"",g:"yonetim",d:"?",f:0,s:"Arbeitsagentur",n:""},
-{k:12,y:"Hannover",a:"Am Großmarkt 4, 30453 Hannover",p:"Teamleiter Lager & Handel – Blumen & Pflanzen",u:BA+"10001-1004138694-S",i:"Verdel Deutschland",c:"",g:"yonetim",d:"de",f:0,s:"Arbeitsagentur",n:"Çok iyi Almanca, B ehliyet."},
 {k:26,y:"Burgwedel",a:"30938 Burgwedel",p:"Teamleiter Kommissionierung E-Commerce Lager",u:BA+"12942-1594525-1-S",i:"Rossmann Logistik",c:"",g:"yonetim",d:"?",f:0,s:"Arbeitsagentur",n:""},
 {k:6,y:"Hannover / Garbsen",a:"30179/30519 Hannover, 30827 Garbsen",p:"Trainee zum Lagerleiter",u:BA+"10001-1003358163-S",i:"Mömax",c:"",g:"yonetim",d:"?",f:1,s:"Arbeitsagentur",n:"İlanda forklift/araç deneyimi geçiyor."},
 {k:21,y:"Schellerten",a:"An der Schelle 2, 31174 Schellerten",p:"Lagerleiter",u:BA+"10001-1004093200-S",i:"Vielläufer GmbH",c:"",g:"yonetim",d:"?",f:1,s:"Arbeitsagentur",n:""},
 {k:42,y:"Salzgitter",a:"Salzgitter",p:"Lagerleiter | Manager DC",u:BA+"12951-674f8913-a144-4220--S",i:"Takko",c:"",g:"yonetim",d:"?",f:0,s:"Arbeitsagentur",n:"Uzak."},
-{k:12,y:"Hannover",a:"Philipsbornstraße 1, 30165 Hannover",p:"Regional Lean Manager (CBS)",u:BA+"20867-987766449-S",i:"ContiTech",c:"",g:"proje",d:"de",f:0,s:"Arbeitsagentur",n:"İngilizce ilan, ama akıcı Almanca da şart; %40–50 seyahat."},
-{k:12,y:"Hannover",a:"Hannover",p:"Program Manager – Global Total Conveyance",u:"https://englishjobs.de/in/hannover",i:"Continental / ContiTech",c:"",g:"proje",d:"en",f:0,s:"englishjobs",n:"İngilizce ilan (englishjobs.de'de arayın)."},
 {k:11,y:"Hannover",a:"Hannover",p:"Prozessmanager Logistik",u:BA+"13319-902989%252F1_7153CS-S",i:"Hays",c:"",g:"proje",d:"?",f:0,s:"Arbeitsagentur",n:""},
-{k:12,y:"Hannover",a:"30165 Hannover",p:"Projektmanager Logistik – Prozessmanagement (yarı zamanlı)",u:BA+"12946-3021-1798027-0-S",i:"de engineering",c:"",g:"proje",d:"de",f:0,s:"Arbeitsagentur",n:"Çok iyi Almanca + İngilizce."},
 {k:15,y:"Hannover",a:"30179 Hannover",p:"Logistikplaner",u:BA+"13869-13940812-S",i:"Tintschl Technik",c:"",g:"proje",d:"?",f:1,s:"Arbeitsagentur",n:""},
-{k:9,y:"Hannover",a:"Hannover",p:"Senior IT-Projektleiter ERP/SAP",u:BA+"12336-a26f539j0458725-S",i:"BWI GmbH",c:"",g:"proje",d:"de",f:0,s:"Arbeitsagentur",n:"ERP geçmişinize uygun; muhtemelen iyi Almanca gerekir."},
 {k:10,y:"Hannover",a:"30171 Hannover",p:"Projektmanager digital",u:JE+"5298549/projektmanager-digital-m-w-d",i:"bluehouse GmbH",c:"",g:"proje",d:"?",f:0,s:"jobexport",n:""},
 {k:12,y:"Hannover",a:"Hannover",p:"Abteilungsleitung Logistik & interne Dienstleistungen",u:"https://www.jobware.de/job/abteilungsleitung-mit-schwerpunkt-logistik-und-interne-dienstleistungen-m-w-d-065208877",i:"Hannoversche Werkstätten",c:"",g:"yonetim",d:"?",f:0,s:"jobware",n:""},
 {k:28,y:"Peine",a:"Peine",p:"Lager- und Materialdisponent",u:"https://jobs.meinestadt.de/peine/standard?id=260470320",i:"HagEnergy",c:"",g:"proje",d:"?",f:0,s:"meinestadt",n:""},
@@ -149,21 +130,15 @@ const J=[
 {k:10,y:"Hannover",a:"Hannover",p:"Sachbearbeiter Logistik und Versand",u:"https://jobs.meinestadt.de/hannover/premium?id=100015876702",i:"Arconic Extrusions",c:"",g:"buro",d:"?",f:0,s:"meinestadt",n:""},
 {k:10,y:"Hannover",a:"Hannover",p:"Sachbearbeiter Spedition / Logistik",u:"https://www.jobware.de/job/sachbearbeiter-w-m-d-spedition-logistik-065209515",i:"Wegner Transporte",c:"",g:"buro",d:"?",f:0,s:"jobware",n:""},
 {k:20,y:"Langenhagen / Walsrode",a:"30855 Langenhagen veya 29699 Walsrode",p:"Sachbearbeiter Warehouse Administration",u:BA+"15112-44552601-114-S",i:"DACHSER SE",c:"34.000 €/yıl",g:"buro",d:"en",f:0,s:"Arbeitsagentur",n:"İletişim düzeyinde İngilizce isteniyor."},
-{k:10,y:"Hannover",a:"Hannover",p:"Intercompany Order Specialist",u:"https://englishjobs.de/in/hannover",i:"Sonova",c:"",g:"buro",d:"en",f:0,s:"englishjobs",n:"İngilizce ilan; sipariş ve sevkiyat evrakı."},
 // ---- Web & sosyal medya ----
 {k:10,y:"Hannover",a:"Georgstr. 48, 30159 Hannover",p:"SEO-Spezialist mit WordPress",u:BA+"10001-1003792839-S",i:"IP Services GmbH",c:"",g:"web",d:"?",f:0,s:"Arbeitsagentur",n:"Evden çalışma mümkün, sektör dışından gelen kabul.",st:1},
 {k:10,y:"Hannover",a:"Georgstr. 48, 30159 Hannover",p:"Webdesigner/in mit SEO/SEM und Social Media",u:BA+"10001-1003792859-S",i:"IP Services GmbH",c:"",g:"web",d:"?",f:0,s:"Arbeitsagentur",n:"Evden çalışma mümkün, sektör dışından gelen kabul."},
-{k:4,y:"Hannover",a:"Brüsseler Straße 12, 30539 Hannover",p:"Ads Manager – Google & Meta Ads",u:BA+"10001-1003770302-S",i:"EF Sales GmbH",c:"33.600–38.400 €/yıl",g:"web",d:"de",f:0,s:"Arbeitsagentur",n:"Çok iyi Almanca + iyi İngilizce."},
-{k:4,y:"Hannover",a:"Brüsseler Straße 12, 30539 Hannover",p:"Business Automation Specialist (n8n/Make)",u:BA+"10001-1003770067-S",i:"EF Sales GmbH",c:"34.800–36.000 €/yıl",g:"web",d:"de",f:0,s:"Arbeitsagentur",n:"Akıcı Almanca şart."},
 {k:4,y:"Hannover",a:"Brüsseler Straße 12, 30539 Hannover",p:"Backoffice Manager",u:BA+"10001-1003771424-S",i:"EF Sales GmbH",c:"34.800–36.000 €/yıl",g:"buro",d:"?",f:0,s:"Arbeitsagentur",n:""},
 {k:16,y:"Isernhagen",a:"Imkerstr. 4, 30916 Isernhagen",p:"Social Media Manager – Street One / CECIL",u:BA+"10001-1004070730-S",i:"CBR Service GmbH",c:"",g:"web",d:"?",f:0,s:"Arbeitsagentur",n:""},
-{k:6,y:"Hannover",a:"Loccumer Str. 55, 30519 Hannover",p:"Mediengestalter – Grafik, Print & Web",u:BA+"10001-1002075456-S",i:"DIRIM MEDIA (web ajansı)",c:"",g:"web",d:"de",f:0,t:1,s:"Arbeitsagentur",n:"Türk sahipli ajans, ama C1 Almanca şart."},
-{k:6,y:"Hannover",a:"Loccumer Str. 55, 30519 Hannover",p:"Onlinemarketing-Manager (Webdesign)",u:BA+"10001-1001757306-S",i:"DIRIM MEDIA (web ajansı)",c:"",g:"web",d:"de",f:0,t:1,s:"Arbeitsagentur",n:"Türk sahipli ajans, ama C1 Almanca şart."},
 // ---- Türk işyerleri / Türkçe ----
 {k:40,y:"Hagenburg",a:"Am Breiten Graben 25, 31558 Hagenburg",p:"Produktionshilfskraft – gıda üretimi",u:BA+"10000-1208516927-S",i:"Ashan GmbH",c:"",g:"uretim",d:"tr",f:0,s:"Arbeitsagentur",n:"Türkçe VEYA İngilizce yeterli; sektör dışından gelen kabul.",st:1},
 {k:14,y:"Hannover",a:"Melanchthonstr. 47, 30165 Hannover",p:"Kassierer/-in (kasiyer)",u:BA+"10001-1003842388-S",i:"Sitar Lebensmittel-Markt",c:"13,90–16,00 €/saat",g:"market",d:"tr",f:0,t:1,s:"Arbeitsagentur",n:"Türkçe ve Almanca şart."},
 {k:30,y:"Wedemark",a:"Neue Wiesen 2, 30900 Wedemark",p:"Mitarbeiter für die Sachbearbeitung (büro)",u:BA+"10000-1206617066-S",i:"Sachverständigenbüro Önder Cangal",c:"",g:"buro",d:"tr",f:0,t:1,s:"Arbeitsagentur",n:"Almanca, Kürtçe ve Türkçe isteniyor."},
-{k:16,y:"Isernhagen",a:"Hannoversche Str. 36D, 30916 Isernhagen",p:"Standortverantwortliche/r (şube sorumlusu)",u:BA+"10000-1208976238-S",i:"Agentur Sprachkultur",c:"",g:"yonetim",d:"de",f:0,s:"Arbeitsagentur",n:"Çok iyi Almanca; Türkçe avantaj."},
 {k:0,y:"Laatzen",a:"Hildesheimer Str. 34, 30880 Laatzen",p:"Mavi Market – eleman (eski ilanlar)",u:"https://www.almanilan.com/ad-tag/hannover-is-ilanlari/",i:"Mavi Market Laatzen",c:"",g:"market",d:"tr",f:0,t:1,s:"almanilan",n:"İlanlar 2023–2024'ten, süresi dolmuş. CV ile doğrudan gidip sorun."},
 {k:10,y:"Hannover-Stöcken",a:"Hannover-Stöcken (sokak ilanda yok)",p:"Fahrer / Paketzusteller für Amazon",u:"https://www.stepstone.de/jobs/zusteller/in-hannover",i:"Seyfi Logistik GmbH",c:"",g:"sofor",d:"tr",f:0,t:1,s:"StepStone",n:"B ehliyet; sabit bölge. StepStone'da 'Seyfi' diye arayın.",st:1},
 {k:22,y:"Garbsen",a:"Garbsen",p:"Kurier- / Paketfahrer",u:"https://www.kleinanzeigen.de/pro/Seyfi-Logistik-GmbH",i:"Seyfi Logistik GmbH",c:"2.650 €/ay net'e kadar",g:"sofor",d:"tr",f:0,t:1,s:"kleinanzeigen",n:"B ehliyet."},
@@ -213,14 +188,11 @@ const J=[
 {k:0,y:"Laatzen",a:"Laatzen",p:"Postbote Vollzeit (posta/paket)",u:"https://www.kleinanzeigen.de/s-anzeige/-job-arbeit-postbote-in-vollzeit-m-w-d-in-laatzen-17-92-std-inkl-weihnachtsgeld-deutsche-post-dhl/3593939379-247-2893",i:"Deutsche Post DHL",c:"17,92 €/saat + Noel ikramiyesi",g:"sofor",d:"az",f:0,s:"kleinanzeigen",n:"Almanca konuşabilmek; Almanca kursu desteği var.",st:1},
 {k:0,y:"Laatzen",a:"Laatzen",p:"Lagerhelfer in der Paketsortierung",u:"https://jobs.meinestadt.de/laatzen/standard?id=261025675",i:"Personalhaus Bielefeld",c:"",g:"depo",d:"en",f:0,s:"meinestadt",n:"Almanca + İngilizce."},
 {k:10,y:"Hannover",a:"Hannover",p:"Staplerfahrer – ücretsiz forklift eğitimi",u:"https://www.randstad.de/jobs/staplerfahrer-mwd_hannover_c01359377/",i:"Randstad (Arvato)",c:"16,08 €/saat + 200 €/ay",g:"depo",d:"az",f:2,s:"Randstad",n:"Belge gerekmez; Randstad ücretsiz aldırıyor."},
-{k:0,y:"Laatzen",a:"Laatzen",p:"Lean Manager",u:BA+"10001-1004148097-S",i:"Tabel GmbH",c:"",g:"proje",d:"de",f:0,s:"Arbeitsagentur",n:"Süreç tecrübenize uygun; Almanca şartı yüksek."},
-{k:6,y:"Hannover / Sarstedt",a:"Hannover / Sarstedt",p:"Inhouse SAP Consultant EWM",u:"https://www.jobijoba.de/detailanzeige/9/a519441bc422529f2fb5e409d6c68ddf",i:"APRIORI",c:"",g:"proje",d:"de",f:0,s:"jobijoba",n:"SAP depo modülü; akıcı Almanca."},
 {k:8,y:"Pattensen",a:"Pattensen",p:"Postbote für Pakete und Briefe",u:"https://www.stepstone.de/stellenangebote--Postbote-fuer-Pakete-und-Briefe-m-w-d-Pattensen-Deutsche-Post-AG--14889745-inline.html",i:"Deutsche Post AG",c:"",g:"sofor",d:"az",f:0,s:"StepStone",n:"B ehliyet."},
 {k:10,y:"Sarstedt",a:"Sarstedt",p:"Automatenbefüller / Servicefahrer",u:"https://www.stepstone.de/stellenangebote--Automatenbefueller-Servicefahrer-m-w-d-Sarstedt-Selecta-Deutschland-GmbH--14628122-inline.html",i:"Selecta",c:"",g:"sofor",d:"az",f:0,s:"StepStone",n:"B ehliyet."},
 {k:10,y:"Hannover",a:"Hannover",p:"Fahrer / Kurier – Quereinsteiger",u:"https://www.stepstone.de/stellenangebote--Fahrer-Kurier-m-w-d-gerne-Quereinsteiger-Hannover-flaschenpost-SE--14890458-inline.html",i:"flaschenpost",c:"",g:"sofor",d:"az",f:0,s:"StepStone",n:"B ehliyet."},
 {k:10,y:"Hannover",a:"Hannover",p:"Fahrer – Fahrdienst Tagespflege",u:"https://www.stepstone.de/stellenangebote--Fahrer-m-w-d-Fahrdienst-Tagespflege-Hannover-Hahne-Holding-GmbH--14737405-inline.html",i:"Hahne Holding",c:"",g:"sofor",d:"az",f:0,s:"StepStone",n:"5 yıl sürüş tecrübesi."},
 {k:9,y:"Sehnde",a:"Sehnde",p:"Paketzusteller / Fahrer",u:"https://www.kleinanzeigen.de/s-anzeige/paketzusteller-fahrer-m-w-d-gesucht-standort-sehnde-/3528210821-247-2893",i:"ZAN DELIVERY",c:"",g:"sofor",d:"az",f:0,s:"kleinanzeigen",n:"B ehliyet."},
-{k:22,y:"Garbsen",a:"Garbsen",p:"LKW Fahrer",u:"https://de.indeed.com/jobs?l=Hannover&q=T%C3%BCrkisch",i:"G&G Logistics",c:"",g:"sofor",d:"de",f:0,s:"Indeed",n:"İyi Almanca; Türkçe avantaj."}
 ];
 
 const $=id=>document.getElementById(id);
@@ -232,7 +204,7 @@ const allChip=document.createElement("button");allChip.className="chip on";allCh
 function renderChips(){catBox.innerHTML="";allChip.className="chip"+(activeCats.size?"":" on");catBox.appendChild(allChip);
  Object.entries(CATS).forEach(([k,v])=>{const n=J.filter(j=>j.g===k).length;const b=document.createElement("button");b.className="chip"+(activeCats.has(k)?" on":"");b.textContent=v+" ("+n+")";b.onclick=()=>{activeCats.has(k)?activeCats.delete(k):activeCats.add(k);renderChips();render()};catBox.appendChild(b)})}
 [...new Set(J.map(j=>j.s))].sort().forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent="Kaynak: "+s;$("fSrc").appendChild(o)});
-const DL={az:["Almanca az yeter","ok"],en:["İngilizce yeterli","en"],tr:["Türkçe","tr"],de:["İyi Almanca şart","de"],"?":["Dil şartı: ilana bakın",""]};
+const DL={az:["Almanca az yeter","ok"],en:["Temel İngilizce yeterli","en"],tr:["Türkçe","tr"],de:["İyi Almanca şart","de"],"?":["Dil şartı: ilana bakın",""]};
 const FK={0:"",1:["Forklift isteniyor/olursa iyi","fk"],2:["Forklift sonradan","ok"]};
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function key(j){return j.u+"|"+j.p}
@@ -243,8 +215,7 @@ function render(){
   if(activeCats.size&&!activeCats.has(j.g))return false;
   if($("fTr").checked&&!(j.t||j.d==="tr"))return false;
   if($("fEn").checked&&j.d!=="en")return false;
-  if($("fNoDe").checked&&j.d==="de")return false;
-  if($("fNoFk").checked&&j.f===1)return false;
+    if($("fNoFk").checked&&j.f===1)return false;
   if($("fStar").checked&&!j.st)return false;
   const s=$("fSrc").value;if(s&&j.s!==s)return false;
   const fs=$("fStat").value,cur=ST[key(j)]||"Bakılacak";
@@ -269,7 +240,7 @@ function render(){
    <a class="btn" href="${esc(j.u)}" target="_blank" rel="noopener">İlana git →</a></div></div>`}).join("");
  box.querySelectorAll("select[data-k]").forEach(s=>s.onchange=()=>{ST[s.dataset.k]=s.value;save();if($("fStat").value)render()});
 }
-["q","km","sort","fTr","fEn","fNoDe","fNoFk","fStar","fStat","fSrc"].forEach(id=>$(id).addEventListener("input",render));
+["q","km","sort","fTr","fEn","fNoFk","fStar","fStat","fSrc"].forEach(id=>$(id).addEventListener("input",render));
 renderChips();render();
 </script>
 </body>
