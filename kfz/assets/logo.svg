@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 120" role="img" aria-label="KFZ-Reparaturen Schwertfeger">
-  <g class="kfz-gear"><path d="M103.37,52.56 L111.69,54.29 L111.69,65.71 L103.37,67.44 L101.28,75.24 L107.62,80.90 L101.91,90.79 L93.83,88.13 L88.13,93.83 L90.79,101.91 L80.90,107.62 L75.24,101.28 L67.44,103.37 L65.71,111.69 L54.29,111.69 L52.56,103.37 L44.76,101.28 L39.10,107.62 L29.21,101.91 L31.87,93.83 L26.17,88.13 L18.09,90.79 L12.38,80.90 L18.72,75.24 L16.63,67.44 L8.31,65.71 L8.31,54.29 L16.63,52.56 L18.72,44.76 L12.38,39.10 L18.09,29.21 L26.17,31.87 L31.87,26.17 L29.21,18.09 L39.10,12.38 L44.76,18.72 L52.56,16.63 L54.29,8.31 L65.71,8.31 L67.44,16.63 L75.24,18.72 L80.90,12.38 L90.79,18.09 L88.13,26.17 L93.83,31.87 L101.91,29.21 L107.62,39.10 L101.28,44.76 Z" fill="#C41E22"/></g>
-  <circle cx="60" cy="60" r="38" fill="#FFFFFF"/>
-  <circle cx="60" cy="60" r="33" fill="#C41E22"/>
-  <path d="M76 44c-3.5-4.6-9.4-7-16-7-9.6 0-16 5.2-16 12.4 0 7.6 6.6 10.2 14.6 12.2 6.4 1.6 9.6 2.8 9.6 6.2 0 3.4-3.6 5.6-8.6 5.6-5.4 0-9.8-2.4-12.6-6.2L41 74.8C44.8 80.4 51.6 84 59.6 84c10.4 0 17.4-5.4 17.4-13.2 0-8-6.8-10.6-15.2-12.6-6-1.4-9-2.6-9-5.6 0-2.8 3-4.8 7.4-4.8 4.4 0 8 1.8 10.4 4.8z" fill="#FFFFFF"/>
-  <text x="134" y="66" font-family="Barlow, Arial, sans-serif" font-weight="800" font-size="46" textLength="372" lengthAdjust="spacingAndGlyphs" fill="#C41E22">SCHWERTFEGER</text>
-  <rect x="134" y="76" width="372" height="4" fill="#C41E22"/>
-  <text x="134" y="104" font-family="Barlow, Arial, sans-serif" font-weight="600" font-size="19" textLength="372" lengthAdjust="spacingAndGlyphs" fill="#13161B">KFZ-REPARATUREN · LAATZEN</text>
-</svg>
